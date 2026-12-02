@@ -9,9 +9,8 @@ Tasks live in SQLite. A completed task moves from the `Todo` table to `Done`, an
 `Panel` table records the panel message of each topic, so a restarted bot edits the
 panels it left. A panel Telegram refuses to edit is sent again and the old one deleted.
 
-The panel is a rich message showing each time as an absolute `tg-time` entity. A
-relative one makes Telegram Desktop lay the panel out again at every tick, with the
-work doubling each time, until the client freezes.
+The panel is a rich message showing each time as a relative `tg-time` entity. Telegram
+Desktop before 7.3.0 freezes on such a panel.
 
 `/start` sends a fresh panel, or the usage when the list is empty, and `/help` sends
 the usage. An update from any other chat is reported to the allowed chat. Updates that
