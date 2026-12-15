@@ -513,17 +513,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "kuriero"
-version = "0.1.0"
-source = "git+https://github.com/karin0/kuriero.git?branch=main#eb6f51bd21414648bc00ffd4b4d874c2ac2a90f2"
-dependencies = [
- "log",
- "serde",
- "serde_json",
- "ureq",
-]
-
-[[package]]
 name = "libc"
 version = "0.2.191"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -910,6 +899,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "telegrafo"
+version = "0.1.0"
+source = "git+https://github.com/karin0/telegrafo.git?branch=main#b7e87dbfb2c93ece3c742c63737ee30227e31946"
+dependencies = [
+ "log",
+ "serde",
+ "serde_json",
+ "ureq",
+]
+
+[[package]]
 name = "thiserror"
 version = "2.0.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -978,10 +978,10 @@ dependencies = [
  "html-escape",
  "jiff",
  "krr-logger",
- "kuriero",
  "log",
  "rusqlite",
  "serde",
+ "telegrafo",
 ]
 
 [[package]]

@@ -4,16 +4,16 @@ use anyhow::{Result, anyhow};
 use html_escape::encode_text;
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
-use kuriero::{
-    AnswerCallbackQuery, BotCommand, CallbackQuery, Client, CommandScope, Content, DeleteMessage,
-    EditMessageText, GetMe, LinkPreviewOptions, Message, ParseMode, ReplyParameters, RichInput,
-    SendMessage, SendRichMessage, SetMyCommands, Update,
-};
 use rusqlite::Connection;
 use std::env;
 use std::fmt::Write;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
+use telegrafo::{
+    AnswerCallbackQuery, BotCommand, CallbackQuery, Client, CommandScope, Content, DeleteMessage,
+    EditMessageText, GetMe, LinkPreviewOptions, Message, ParseMode, ReplyParameters, RichInput,
+    SendMessage, SendRichMessage, SetMyCommands, Update,
+};
 
 struct App {
     conn: Connection,
@@ -85,7 +85,7 @@ impl App {
             };
             match self.client.send(&edit) {
                 Ok(_) => return Ok(()),
-                Err(kuriero::Error::Rejected { description, .. })
+                Err(telegrafo::Error::Rejected { description, .. })
                     if description.contains("message is not modified") =>
                 {
                     return Ok(());
